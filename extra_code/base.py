@@ -9,7 +9,7 @@ def base_vars():
                  'cursed','common','rare','uncommon','epic','legendary','mythical','exotic','heroic','real','fake','faulty','functioning','threatening','sleepy','tired','caffeinated','precious','brutal','deadly','rabid','narcissistic','unborn','airborne',
                  'dangerous','perfect','imperfect','young','old','broken','organic']
     amount = ['zero','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty one','forty one','sixty seven','sixty nine','seventy three','one hundred',
-              'seven hundred seventy seven',
+              'seven hundred seventy seven','two thousand eleven',
               'at least five','some','a couple of','a few','all of the','most of the','an unknown amount of']
     amountO = amount.copy()
     amountO.remove('at least five')
@@ -77,7 +77,7 @@ def base_vars():
     #Other:
     anss = ['yes','no','maybe','probably','probably not','possibly','possibly not']
     conjunction = ['for','and','yet','so','because','or']
-    punct = ['.','.','.','.','.','.','.','.','.','.','.',    '...','!','?']
+    punct = ['.','.','.','.','.','.','.','.','.','.','.',    '...','!']
     own = ['his','her','my','your','their','its','our']
     pre = ['perhaps','perhaps','perhaps','perhaps',    'maybe']
 
@@ -89,7 +89,7 @@ def base_vars():
 
 
     #Structure:
-    are_am_is = ['verbing','verbing','verbing',   'AMadjective','AMadjective','AMadjective',   'a','amount','the noun','locations','locationsS','from','going to','peopleX','pronounX','PNownerships','PNownershipE','ownerships','ownershipE']
+    are_am_is = ['verbing','verbing','verbing',   'AMadjective','AMadjective','AMadjective',   'a','amount','the noun','locations','locationsS','from','going to','peopleX','pronounX','PNownerships','PNownershipE','ownerships','ownershipE',     'qare','qwill','qis','qwas']
     stem = ['ext','ext','ext',   'pronoun','pronounI','pronounA','pronoun is','people','adjective PNAs','plur noun are','the noun is','a _','amount START','location is','locationsS are','answer','ownership','PNownership']
     ext = stem.copy()
     ext.remove('answer')
@@ -158,9 +158,21 @@ def base_vars():
         'adjective PNAs': adjANDattnouns,
         'punct': punct,
         'com': [','],
-        'conjunction': conjunction
+        'conjunction': conjunction,
+        
+        'qare': ['are',"aren't"],
+        'qis': ['is',"isn't"],
+        'qwill': ['will',"won't"],
+        'qwas': ['was',"wasn't"],
+        'qpunct': ['?'],
+        'who': ['who'],
+        'what': ['what'],
+        'when': ['when'],
+        'where': ['where'],
+        'why': ['why']
     }, {
         'start': stem,
+        'qpunct': stem,
         'ext': ext,
         'pronoun': ['verb','am','was','past verb','will'],
         'pronounI': ['verbS','is','was','past verb','will'],
@@ -219,5 +231,10 @@ def base_vars():
         'nounO': ['is','was','verbS','past verb'],
         'plur nounO': ['are','were','verb','past verb'],
         'ownershipE': ['adjectiveQ','noun'],
-        'PNownershipE': ['adjectiveQ','noun']
+        'PNownershipE': ['adjectiveQ','noun'],
+
+        'qare': ['qpunct'],
+        'qis': ['qpunct'],
+        'qwill': ['qpunct'],
+        'qwas': ['qpunct']
     }

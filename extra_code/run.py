@@ -35,7 +35,7 @@ def run(inquiry,words,nxt,onesent=False):
                 word = choices[(alphabet(char)+1) % len(choices)]
             if (xqc == 'a' or xqc == 'a _') and ((word[0].lower() in ('i','o','u','a','e')) or (word == 'honest')):
                 answer += 'n'
-            if tt not in ('punct','com'):
+            if tt not in ('punct','com','qpunct'):
                 answer += ' '
             if xqc in ('start','punct'):
                 answer += word[0].upper() + word[1:] 
@@ -66,7 +66,7 @@ def run(inquiry,words,nxt,onesent=False):
             word = choices[(alphabet(char)+1) % len(choices)]
         if (xqc == 'a' or xqc == 'a _') and ((word[0].lower() in ('i','o','u','a','e')) or (word == 'honest')):
             answer += 'n'
-        if tt not in ('punct','com'):
+        if tt not in ('punct','com','qpunct'):
             answer += ' '
         if xqc in ('start','punct'):
             answer += word[0].upper() + word[1:]
